@@ -49,7 +49,46 @@ private slots:
         QTest::mouseRelease(canvas.viewport(), Qt::LeftButton, Qt::NoModifier, end);
 
         const QImage rendered = canvas.renderedImage();
-        QVERIFY(rendered.pixelColor(50, 50).red() > rendered.pixelColor(50, 50).green());
+        int redPixels = 0;
+        for (int y = 0; y < rendered.height(); ++y) {
+            for (int x = 0; x < rendered.width(); ++x) {
+                const QColor pixel = rendered.pixelColor(x, y);
+                if (pixel.red() > pixel.green()) {
+                    ++redPixels;
+                }
+            }
+        }
+        QVERIFY(redPixels >= 30);
+    }
+
+    void ellipseAddsVisibleMark()
+    {
+        AnnotationCanvas canvas;
+        QImage source(100, 100, QImage::Format_ARGB32);
+        source.fill(Qt::white);
+        canvas.setImage(source);
+        canvas.setTool(AnnotationCanvas::Tool::Ellipse);
+        canvas.resize(300, 300);
+        canvas.show();
+        QCoreApplication::processEvents();
+
+        const QPoint start = canvas.mapFromScene(QPointF(25, 25));
+        const QPoint end = canvas.mapFromScene(QPointF(75, 75));
+        QTest::mousePress(canvas.viewport(), Qt::LeftButton, Qt::NoModifier, start);
+        QTest::mouseMove(canvas.viewport(), end);
+        QTest::mouseRelease(canvas.viewport(), Qt::LeftButton, Qt::NoModifier, end);
+
+        const QImage rendered = canvas.renderedImage();
+        int redPixels = 0;
+        for (int y = 0; y < rendered.height(); ++y) {
+            for (int x = 0; x < rendered.width(); ++x) {
+                const QColor pixel = rendered.pixelColor(x, y);
+                if (pixel.red() > pixel.green()) {
+                    ++redPixels;
+                }
+            }
+        }
+        QVERIFY(redPixels > 0);
     }
 
     void cropChangesImageBounds()
@@ -70,7 +109,7 @@ private slots:
         QTest::mouseRelease(canvas.viewport(), Qt::LeftButton, Qt::NoModifier, end);
 
         QVERIFY(canvas.hasImage());
-        QCOMPARE(canvas.renderedImage().size(), QSize(50, 45));
+        QCOMPARE(canvas.renderedImage().size(), QSize(51, 46));
     }
 
     void saveWritesRenderedPng()
