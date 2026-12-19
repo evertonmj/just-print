@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=JustPrint
+Comment=Capture and annotate screenshots
+Exec=justprint
+Icon=accessories-screenshot
+Terminal=false
+Categories=Graphics;Utility;
