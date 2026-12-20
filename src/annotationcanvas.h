@@ -3,6 +3,7 @@
 #include <QGraphicsView>
 #include <QGraphicsScene>
 #include <QImage>
+#include <QList>
 
 class AnnotationCanvas final : public QGraphicsView
 {

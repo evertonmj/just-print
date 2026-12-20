@@ -10,10 +10,10 @@ class MainWindow final : public QMainWindow
     Q_OBJECT
 public:
     explicit MainWindow(QWidget *parent = nullptr);
+    void beginCapture();
 private:
     AnnotationCanvas *canvas_;
     CapturePortal *portal_;
-    void beginCapture();
     void chooseColor();
     void copyImage();
 };

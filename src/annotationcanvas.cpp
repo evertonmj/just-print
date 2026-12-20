@@ -6,6 +6,12 @@
 #include <QMouseEvent>
 #include <QPainter>
 
+namespace {
+
+constexpr int MaxUndoSteps = 20;
+
+} // namespace
+
 AnnotationCanvas::AnnotationCanvas(QWidget *parent) : QGraphicsView(parent)
 {
     setScene(new QGraphicsScene(this));
@@ -34,6 +40,7 @@ void AnnotationCanvas::displayImage(const QImage &image)
 void AnnotationCanvas::rememberUndoState()
 {
     undoStack_.append(renderedImage());
+    if (undoStack_.size() > MaxUndoSteps) undoStack_.removeFirst();
     emit undoAvailableChanged(true);
 }
 
