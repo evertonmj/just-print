@@ -30,4 +30,15 @@ if(BUILD_TESTING)
     target_link_libraries(annotationcanvas_test PRIVATE Qt6::Widgets Qt6::Test)
     add_test(NAME annotationcanvas_test COMMAND annotationcanvas_test)
     set_tests_properties(annotationcanvas_test PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
+    qt_add_executable(mainwindow_test
+        tests/mainwindow_test.cpp
+        src/mainwindow.cpp
+        src/captureportal.cpp
+        src/annotationcanvas.cpp
+    )
+    target_include_directories(mainwindow_test PRIVATE src)
+    target_link_libraries(mainwindow_test PRIVATE Qt6::Widgets Qt6::DBus Qt6::Test)
+    add_test(NAME mainwindow_test COMMAND mainwindow_test)
+    set_tests_properties(mainwindow_test PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 endif()

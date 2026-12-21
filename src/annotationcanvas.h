@@ -3,6 +3,7 @@
 #include <QGraphicsView>
 #include <QGraphicsScene>
 #include <QImage>
+#include <QList>
 
 class AnnotationCanvas final : public QGraphicsView
 {
@@ -11,6 +12,8 @@ public:
     enum class Tool { Select, Pen, Rectangle, Ellipse, Crop };
     explicit AnnotationCanvas(QWidget *parent = nullptr);
     void setImage(const QImage &image);
+    bool canUndo() const { return !undoStack_.isEmpty(); }
+    bool undoLastModification();
     void setTool(Tool tool) { tool_ = tool; }
     void setColor(const QColor &color) { color_ = color; }
     void setOpacity(qreal opacity) { opacity_ = opacity; }
@@ -23,10 +26,15 @@ protected:
     void mouseMoveEvent(QMouseEvent *event) override;
     void mouseReleaseEvent(QMouseEvent *event) override;
 
+signals:
+    void undoAvailableChanged(bool available);
+
 private:
     QPointF imagePoint(QMouseEvent *event) const;
-    QGraphicsScene scene_;
+    void displayImage(const QImage &image);
+    void rememberUndoState();
     QImage image_;
+    QList<QImage> undoStack_;
     Tool tool_ = Tool::Pen;
     QColor color_ = Qt::red;
     qreal opacity_ = 1.0;
