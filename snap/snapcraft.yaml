@@ -1,0 +1,39 @@
+name: justprint
+version: "0.1.0"
+summary: Capture and annotate screenshots
+description: |
+  JustPrint is a lightweight Linux screenshot and markup application built
+  with Qt 6 Widgets.
+
+  It uses the freedesktop Screenshot portal (org.freedesktop.portal.Screenshot)
+  for interactive region capture on Wayland and X11, and provides annotation
+  tools including freehand pen, rectangle, ellipse, crop, text, color, opacity,
+  undo/redo, clipboard copy, and PNG export.
+license: MIT
+icon: packaging/org.printlin.justprint.svg
+grade: stable
+confinement: strict
+base: core24
+
+apps:
+  justprint:
+    command: usr/bin/justprint
+    extensions: [kde-neon-6]
+    desktop: usr/share/applications/org.printlin.justprint.desktop
+    plugs:
+      - desktop
+      - desktop-legacy
+      - wayland
+      - x11
+      - home
+
+parts:
+  justprint:
+    plugin: cmake
+    source: .
+    cmake-parameters:
+      - -DCMAKE_BUILD_TYPE=Release
+      - -DCMAKE_INSTALL_PREFIX=/usr
+      - -DBUILD_TESTING=OFF
+    build-packages:
+      - g++

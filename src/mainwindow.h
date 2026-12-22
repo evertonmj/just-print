@@ -1,7 +1,9 @@
 #pragma once
 
+#include <QColor>
 #include <QMainWindow>
 
+class QAction;
 class AnnotationCanvas;
 class CapturePortal;
 
@@ -14,6 +16,8 @@ public:
 private:
     AnnotationCanvas *canvas_;
     CapturePortal *portal_;
+    QAction *colorAction_ = nullptr;
+    QColor currentColor_ = Qt::red;
     void chooseColor();
     void copyImage();
 };

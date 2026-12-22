@@ -1,0 +1,30 @@
+Source: justprint
+Section: graphics
+Priority: optional
+Maintainer: Everton M Jesus <evertonmj@gmail.com>
+Build-Depends:
+ debhelper-compat (= 13),
+ cmake (>= 3.21),
+ pkgconf,
+ qt6-base-dev (>= 6.4),
+Standards-Version: 4.7.0
+Homepage: https://github.com/evertonmj/just-print
+Vcs-Browser: https://github.com/evertonmj/just-print
+Vcs-Git: https://github.com/evertonmj/just-print.git
+Rules-Requires-Root: no
+
+Package: justprint
+Architecture: any
+Depends:
+ ${shlibs:Depends},
+ ${misc:Depends},
+Recommends:
+ xdg-desktop-portal,
+Description: Lightweight Linux screenshot and markup app
+ JustPrint is a lightweight Linux screenshot and annotation tool built with
+ Qt 6 Widgets.
+ .
+ It uses the freedesktop Screenshot portal (org.freedesktop.portal.Screenshot)
+ for interactive region capture on Wayland and X11, and provides freehand pen,
+ rectangle, ellipse, crop, text, color, opacity, undo/redo, clipboard copy,
+ and PNG export.

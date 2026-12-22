@@ -13,12 +13,15 @@ qt_add_executable(justprint
     src/mainwindow.cpp
     src/captureportal.cpp
     src/annotationcanvas.cpp
+    src/icons.cpp
 )
 target_include_directories(justprint PRIVATE src)
 target_link_libraries(justprint PRIVATE Qt6::Widgets Qt6::DBus)
 
 install(TARGETS justprint RUNTIME DESTINATION bin)
 install(FILES packaging/org.printlin.justprint.desktop DESTINATION share/applications)
+install(FILES packaging/org.printlin.justprint.svg DESTINATION share/icons/hicolor/scalable/apps)
+install(FILES packaging/org.printlin.justprint.metainfo.xml DESTINATION share/metainfo)
 
 if(BUILD_TESTING)
     find_package(Qt6 6.4 REQUIRED COMPONENTS Test)
@@ -36,6 +39,7 @@ if(BUILD_TESTING)
         src/mainwindow.cpp
         src/captureportal.cpp
         src/annotationcanvas.cpp
+        src/icons.cpp
     )
     target_include_directories(mainwindow_test PRIVATE src)
     target_link_libraries(mainwindow_test PRIVATE Qt6::Widgets Qt6::DBus Qt6::Test)

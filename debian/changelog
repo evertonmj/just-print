@@ -1,0 +1,5 @@
+justprint (0.1.0-1) unstable; urgency=medium
+
+  * Initial Debian package release.
+
+ -- Everton M Jesus <evertonmj@gmail.com>  Sun, 20 Dec 2026 17:15:00 -0300

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>org.printlin.justprint</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <name>JustPrint</name>
+  <summary>Capture and annotate screenshots</summary>
+  <description>
+    <p>
+      JustPrint is a lightweight Linux screenshot and markup application built with Qt 6 Widgets.
+    </p>
+    <p>
+      It uses the freedesktop Screenshot portal for Wayland and X11 interactive region capture and provides quick annotation tools including freehand pen, rectangle, ellipse, crop, text, color, opacity, undo/redo, clipboard copy, and PNG export.
+    </p>
+  </description>
+  <launchable type="desktop-id">org.printlin.justprint.desktop</launchable>
+  <url type="homepage">https://github.com/evertonmj/just-print</url>
+  <url type="vcs-browser">https://github.com/evertonmj/just-print</url>
+  <url type="bugtracker">https://github.com/evertonmj/just-print/issues</url>
+  <developer id="org.printlin">
+    <name>Everton M Jesus</name>
+  </developer>
+  <provides>
+    <binary>justprint</binary>
+  </provides>
+  <releases>
+    <release version="0.1.0" date="2026-12-20"/>
+  </releases>
+  <content_rating type="oars-1.1"/>
+</component>

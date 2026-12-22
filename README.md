@@ -6,16 +6,25 @@ A lightweight Linux screenshot and markup app built with Qt 6 Widgets and CMake.
 
 Dependencies: Qt 6 Widgets, Qt 6 D-Bus, CMake 3.21+, and a C++17 compiler.
 
+## Build, install, and uninstall
+
+Use the helper script [`build.sh`](build.sh):
+
+```sh
+./build.sh build      # compile in build/
+./build.sh test       # compile and run unit tests
+./build.sh install    # build and install under /usr/local (uses sudo if needed)
+./build.sh uninstall  # remove installed files from /usr/local
+./build.sh deb        # build a .deb package in the parent directory
+```
+
+You can override the target prefix with `--prefix <dir>` (for example, `./build.sh install --prefix ~/.local`).
+
+Or run CMake directly:
+
 ```sh
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build
-```
-
-## Install system-wide
-
-After building, install the app and desktop launcher under `/usr/local`:
-
-```sh
 sudo cmake --install build --prefix /usr/local
 ```
 
@@ -27,4 +36,4 @@ Capture uses `org.freedesktop.portal.Screenshot` with interactive mode. The desk
 
 Wayland does not let ordinary applications globally intercept arbitrary keys. Bind `justprint --capture` to Print Screen in your desktop's keyboard shortcut settings (on Ubuntu: Settings → Keyboard → View and Customize Shortcuts → Custom Shortcuts). This opens the desktop's interactive rectangle picker immediately. Remove or change the existing Print Screen binding first.
 
-Markup currently includes freehand pen, rectangle, ellipse, crop, color, opacity, copy, and PNG save.
+Markup includes freehand pen, rectangle, ellipse, crop, keyboard-entered text, undo and redo, color, opacity, copy, and PNG save.
